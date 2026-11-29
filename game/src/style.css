@@ -1,0 +1,175 @@
+/* Lullock — soft dusk palette, low contrast, readable as it darkens. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #141a2e;
+  overflow: hidden;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e8e2d4;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#sky.dragging { cursor: grabbing; }
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.screen button { pointer-events: auto; }
+
+.hidden { display: none !important; }
+
+.eyebrow {
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #b9c2d8;
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-size: 84px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  margin: 0 0 18px;
+  color: #f4ead2;
+  text-shadow: 0 0 34px rgba(244, 234, 210, 0.35);
+}
+
+h2 {
+  font-size: 52px;
+  font-weight: 400;
+  margin: 0 0 16px;
+  color: #f4ead2;
+}
+
+.tagline {
+  font-size: 19px;
+  line-height: 1.75;
+  color: #d6cdb8;
+  margin: 0 0 26px;
+}
+
+.how {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #9aa5bd;
+  margin: 0 0 30px;
+}
+
+button {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: #1a2138;
+  background: #e9d9a8;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 34px;
+  cursor: pointer;
+  transition: background 0.6s ease, transform 0.6s ease;
+}
+
+button:hover { background: #f4e6bd; transform: translateY(-1px); }
+button:focus-visible { outline: 2px solid #f4ead2; outline-offset: 4px; }
+
+.foot {
+  margin-top: 26px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #7e89a3;
+}
+
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: #aab4c9;
+  margin: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+#settle-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12%;
+  text-align: center;
+  font-size: 17px;
+  font-style: italic;
+  color: #e9d9a8;
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+#settle-note.show { opacity: 1; }
+
+#breath-ring {
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(233, 217, 168, 0.55);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 30px;
+}
+
+#breath-core {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4ead2 0%, #d9c48a 55%, rgba(217, 196, 138, 0.15) 100%);
+  transition: width 4s ease-in-out, height 4s ease-in-out, opacity 4s ease-in-out;
+}
+
+#breath-word {
+  font-size: 30px;
+  font-style: italic;
+  color: #f4ead2;
+  margin: 0 0 10px;
+}
+
+#breath-count {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: #9aa5bd;
+  margin: 0;
+}
