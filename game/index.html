@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a bedtime puzzle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="800" aria-label="Lullock puzzle canvas"></canvas>
+
+  <section id="title-screen" class="screen">
+    <p class="eyebrow">a slow puzzle for switching off</p>
+    <h1>Lullock</h1>
+    <p class="tagline">Turn the ring of moons until each one finds its place.<br>
+    As they settle, the room dims, the sound softens,<br>
+    and the night takes over.</p>
+    <p class="how">Drag the ring, or use &larr; &rarr; keys, to turn it slowly.<br>
+    No score. No timer. Nothing to fail.</p>
+    <button id="begin-btn" type="button">Begin the wind-down</button>
+    <p class="foot">headphones welcome &middot; sound fades as you play</p>
+  </section>
+
+  <section id="breath-screen" class="screen hidden">
+    <p class="eyebrow">the moons are home &middot; now, breathe</p>
+    <div id="breath-ring"><div id="breath-core"></div></div>
+    <p id="breath-word">breathe in</p>
+    <p id="breath-count">breath 1 of 4</p>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <p class="eyebrow">good night</p>
+    <h2>Sleep well.</h2>
+    <p class="tagline">The moons are settled and the room is dark.<br>
+    Put the screen down when you are ready.</p>
+    <button id="again-btn" type="button">Play again, slowly</button>
+  </section>
+
+  <p id="hint" class="hidden">turn the ring gently &mdash; a moon settles when it rests in its glow</p>
+  <p id="settle-note" class="hidden"></p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
